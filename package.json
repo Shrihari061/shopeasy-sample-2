@@ -1,0 +1,17 @@
+{
+  "name": "shopeasy-demo",
+  "version": "1.0.0",
+  "description": "A small e-commerce demo API used to test Helix instrumentation locally",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
