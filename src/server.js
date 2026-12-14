@@ -1,8 +1,11 @@
 import express from 'express';
+import { initCauldron } from './cauldron.js';
 import { auth } from './routes/auth.js';
 import { catalog } from './routes/catalog.js';
 import { cart } from './routes/cart.js';
 import { checkout } from './routes/checkout.js';
+
+initCauldron();
 
 const app = express();
 app.use(express.json());
