@@ -12,7 +12,6 @@ checkout.post('/checkout', (req, res) => {
   const total = items.reduce((sum, i) => sum + products.find((p) => p.id === i.productId).price * i.quantity, 0);
   const order = { id: newId('ord'), userId: req.userId, items, total: Math.round(total * 100) / 100, status: 'pending', createdAt: new Date().toISOString() };
   orders.push(order);
-  req.app.locals.cauldron.track('checkout_started', { orderId: order.id, total: order.total });
   res.status(201).json(order);
 });
 
@@ -24,13 +23,10 @@ checkout.post('/payments', (req, res) => {
   if (!String(card ?? '').startsWith('4242')) return res.status(402).json({ error: 'card declined' });
   order.status = 'paid';
   carts.set(req.userId, []);
-  req.app.locals.cauldron.track('payment_completed', { orderId: order.id, total: order.total });
   res.json({ orderId: order.id, status: order.status, total: order.total });
 });
 
 // GET /orders
 checkout.get('/orders', (req, res) => {
-  const userOrders = orders.filter((o) => o.userId === req.userId);
-  req.app.locals.cauldron.track('order_viewed', { orderCount: userOrders.length });
-  res.json(userOrders);
+  res.json(orders.filter((o) => o.userId === req.userId));
 });

@@ -20,7 +20,6 @@ cart.post('/cart/items', (req, res) => {
   if (existing) existing.quantity += quantity;
   else items.push({ productId, quantity });
   carts.set(req.userId, items);
-  req.app.locals.cauldron.track('item_added_to_cart', { productId, quantity });
   res.status(201).json(items);
 });
 
@@ -28,6 +27,5 @@ cart.post('/cart/items', (req, res) => {
 cart.delete('/cart/items/:productId', (req, res) => {
   const items = (carts.get(req.userId) ?? []).filter((i) => i.productId !== req.params.productId);
   carts.set(req.userId, items);
-  req.app.locals.cauldron.track('item_removed_from_cart', { productId: req.params.productId });
   res.json(items);
 });

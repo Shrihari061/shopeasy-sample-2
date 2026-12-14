@@ -10,7 +10,6 @@ auth.post('/signup', (req, res) => {
   if (users.has(email)) return res.status(409).json({ error: 'email already registered' });
   const user = { id: newId('u'), email, passwordHash: `hash:${password}`, createdAt: new Date().toISOString() };
   users.set(email, user);
-  req.app.locals.cauldron.track('account_created', { userId: user.id });
   res.status(201).json({ id: user.id, email });
 });
 
@@ -21,8 +20,6 @@ auth.post('/login', (req, res) => {
   if (!user || user.passwordHash !== `hash:${password}`) return res.status(401).json({ error: 'invalid credentials' });
   const token = newId('tok');
   sessions.set(token, user.id);
-  req.app.locals.cauldron.identify(user.id);
-  req.app.locals.cauldron.track('logged_in', { userId: user.id });
   res.json({ token, userId: user.id });
 });
 
