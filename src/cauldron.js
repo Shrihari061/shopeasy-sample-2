@@ -1,4 +1,19 @@
 import { createClient } from "helix-cauldron";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+if (
+  typeof process.loadEnvFile === "function" &&
+  (!process.env.CAULDRON_KEY || !process.env.CAULDRON_HOST)
+) {
+  try {
+    process.loadEnvFile(
+      path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".env.local"),
+    );
+  } catch {
+    // .env.local is optional when configuration is supplied by the environment.
+  }
+}
 
 let client;
 let initialized = false;
