@@ -1,5 +1,5 @@
 import express from 'express';
-import { initCauldron } from './cauldron.js';
+import { initCauldron, getCauldron, newActionId } from './cauldron.js';
 import { auth } from './routes/auth.js';
 import { catalog } from './routes/catalog.js';
 import { cart } from './routes/cart.js';
@@ -10,7 +10,16 @@ initCauldron();
 const app = express();
 app.use(express.json());
 
-app.get('/', (_req, res) => res.json({ name: 'ShopEasy demo store', docs: 'see README.md' }));
+app.get('/', (_req, res) => {
+  const startedAt = Date.now();
+  getCauldron().track('root_viewed', {
+    action_id: newActionId(),
+    surface: 'root',
+    step: 'view_root',
+    duration_ms: Date.now() - startedAt,
+  });
+  res.json({ name: 'ShopEasy demo store', docs: 'see README.md' });
+});
 app.use(auth);
 app.use(catalog);
 app.use(cart);
